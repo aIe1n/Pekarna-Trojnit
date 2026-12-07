@@ -1,0 +1,57 @@
+name: Objava na GitHub Pages
+
+# Zažene se ob vsaki spremembi spletne strani na veji main
+# (HTML, CSS, JS, slike) ali ročno z zavihka Actions.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "css/**"
+      - "js/**"
+      - "img/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Naenkrat teče samo ena objava; starejšo prekinemo.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prenos kode
+        uses: actions/checkout@v4
+
+      - name: Priprava mape s stranjo
+        run: |
+          mkdir _site
+          cp ./*.html _site/
+          cp -r css js _site/
+          if [ -d img ]; then cp -r img _site/; fi
+
+      - name: Nastavitev Pages
+        uses: actions/configure-pages@v5
+
+      - name: Nalaganje artefakta
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Objava na GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
