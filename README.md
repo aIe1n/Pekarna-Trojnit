@@ -33,9 +33,9 @@ git clone https://github.com/ale1n/Pekarna-Trojnit.git
 cd Pekarna-Trojnit
 ```
 
-Nato odprite `index.html` v brskalniku (dvoklik na datoteko). Strežnik ni potreben.
+Nato odprite `index.html` v brskalniku 
 
 ## Avtorji
 
 - Alen Zajc
-- Anej PRIIMEK
+- Anej Purgaj
