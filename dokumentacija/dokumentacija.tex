@@ -1,0 +1,216 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{slovene.ldf}{%
+  \usepackage[slovene]{babel}%
+}{%
+  \renewcommand{\contentsname}{Kazalo}%
+  \renewcommand{\figurename}{Slika}%
+}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+
+\graphicspath{{slike/}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  columns=fixed, keepspaces=true,
+  literate={č}{{\v{c}}}1 {š}{{\v{s}}}1 {ž}{{\v{z}}}1 {Č}{{\v{C}}}1 {Š}{{\v{S}}}1 {Ž}{{\v{Z}}}1
+           {─}{{-}}1 {├}{{|}}1 {└}{{`}}1 {│}{{|}}1
+}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+
+\begin{document}
+
+% ---------------- NASLOVNICA ----------------
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries Dokumentacija spletne strani\par}
+  \vspace{1cm}
+  {\Large Pekarna Trojnit\par}
+  \vspace{2cm}
+  {\large Predmet: KIDS\par}
+  \vspace{2cm}
+  {\large Člani skupine:\par}
+  \vspace{0.5cm}
+  {\large
+    Alen Zajc\\
+    Anej Purgaj\par}
+  \vfill
+  {\large 7.~12.~2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- OPIS ----------------
+\section{Opis spletne strani}
+
+Pekarna Trojnit je izmišljeno podjetje, za katero smo izdelali predstavitveno spletno stran.
+Stran obiskovalcu pokaže, kaj pekarna ponuja, kdaj je odprta in kje jo najde.
+Spletnega naročanja stran ne vsebuje. Namenjena je predstavitvi in stiku s pekarno.
+
+Stran sestavljajo štiri podstrani, ki so povezane z navigacijo v glavi:
+\begin{itemize}
+  \item \textbf{Domov} (\texttt{index.html}): pozdrav, trije priporočeni izdelki in novosti.
+  \item \textbf{Ponudba} (\texttt{ponudba.html}): vsi izdelki s sestavinami in alergeni, filtriranje po kategorijah.
+  \item \textbf{O nas} (\texttt{o-nas.html}): zgodba pekarne, ekipa in vrednote.
+  \item \textbf{Kontakt} (\texttt{kontakt.html}): kontaktni obrazec, podatki, delovni čas in lokacija.
+\end{itemize}
+
+% ---------------- TEHNIČNI DEL ----------------
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+
+Repozitorij vsebuje naslednje mape in datoteke:
+
+\begin{lstlisting}
+.
+├── index.html            začetna stran
+├── ponudba.html          ponudba izdelkov
+├── o-nas.html            o pekarni
+├── kontakt.html          kontakt in lokacija
+├── css/
+│   └── style.css         skupni slog za vse strani
+├── js/
+│   └── filter.js         filtriranje izdelkov po kategoriji
+├── dokumentacija/
+│   ├── dokumentacija.tex ta dokument (LaTeX)
+│   ├── dokumentacija.pdf preveden dokument
+│   └── slike/            posnetki zaslona
+├── .github/workflows/
+│   └── pages.yml         GitHub Action za objavo
+├── .gitignore            izključene datoteke
+└── README.md             opis projekta in povezava do strani
+\end{lstlisting}
+
+\subsection{Opis strani in povezave med njimi}
+
+Vse štiri strani imajo enako zgradbo: glavo z logotipom in navigacijo, vsebino ter nogo
+z naslovom, delovnim časom in povezavami. Vse strani uporabljajo isto datoteko \texttt{css/style.css}.
+Trenutna stran je v navigaciji označena z drugačno barvo.
+
+\begin{itemize}
+  \item \textbf{index.html} vsebuje gumb »Poglej ponudbo«, ki vodi na \texttt{ponudba.html}, in povezavo na kontaktni obrazec v razdelku Novosti.
+  \item \textbf{ponudba.html} vsebuje gumbe za filtriranje, ki jih upravlja \texttt{js/filter.js}, in povezavo na \texttt{kontakt.html}.
+  \item \textbf{o-nas.html} je statična stran z besedilom in karticami ekipe.
+  \item \textbf{kontakt.html} vsebuje obrazec z imenom, e-pošto in sporočilom, tabelo delovnega časa ter povezavo na zemljevid.
+\end{itemize}
+
+Navigacija v glavi in povezave v nogi vodijo med vsemi štirimi stranmi, zato lahko obiskovalec z vsake strani pride na katerokoli drugo.
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+  \item \textbf{HTML5} za strukturo strani (semantični elementi \texttt{header}, \texttt{nav}, \texttt{main}, \texttt{section}, \texttt{footer}).
+  \item \textbf{CSS3} za oblikovanje (spremenljivke, flexbox, grid, prilagodljiva postavitev z \texttt{@media}).
+  \item \textbf{JavaScript} za filtriranje izdelkov na strani Ponudba.
+  \item \textbf{Git} in \textbf{GitHub} za verzioniranje in sodelovanje, dela potekajo prek Git CLI.
+  \item \textbf{GitHub Actions} in \textbf{GitHub Pages} za samodejno gradnjo in objavo.
+  \item \textbf{\LaTeX} za pisanje dokumentacije.
+  \item \textbf{draw.io} za žične modele.
+\end{itemize}
+
+\subsection{Prenos projekta in lokalni zagon}
+
+\begin{enumerate}
+  \item Namestite Git in odprite Git Bash (Windows) ali Terminal (macOS, Linux).
+  \item Klonirajte repozitorij:
+\begin{lstlisting}
+git clone https://github.com/ale1n/Pekarna-Trojnit.git
+cd Pekarna-Trojnit
+\end{lstlisting}
+  \item V brskalniku odprite datoteko \texttt{index.html} (dvoklik na datoteko ali \texttt{File $\rightarrow$ Open}).
+\end{enumerate}
+
+Posebnega strežnika ni treba zagnati, ker stran vsebuje samo statične datoteke.
+
+\subsection{Objava na GitHub Pages}
+
+Stran se objavi samodejno. Datoteka \texttt{.github/workflows/pages.yml} definira GitHub Action,
+ki se zažene ob vsakem pushu na vejo \texttt{main}, če se je spremenila katera HTML datoteka
+(ali CSS, JavaScript oziroma slike). Action v mapo \texttt{\_site} skopira datoteke strani
+in jih objavi na GitHub Pages. Pred prvo objavo je treba v nastavitvah repozitorija
+(\texttt{Settings $\rightarrow$ Pages}) kot vir izbrati \texttt{GitHub Actions}.
+
+% ---------------- NAVODILA ZA UPORABO ----------------
+\section{Navodila za uporabo}
+
+Stran je namenjena obiskovalcem pekarne. Uporablja se samo z brskalnikom, prijava ni potrebna.
+
+\subsection{Domov}
+
+Ob vstopu obiskovalec vidi pozdrav, tri priporočene izdelke in obvestilo o novostih (slika~\ref{fig:index}).
+Z gumbom »Poglej ponudbo« pride na stran Ponudba. Povezava v obvestilu ga pripelje do kontaktnega obrazca.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{index.png}
+  \caption{Začetna stran (\texttt{index.html}).}
+  \label{fig:index}
+\end{figure}
+
+\subsection{Ponudba}
+
+Na strani so izdelki razdeljeni na kruh, pecivo in sladice. Vsaka kartica prikazuje ime, opis,
+sestavine in alergene (slika~\ref{fig:ponudba}). Z gumbi nad seznamom obiskovalec izbere kategorijo
+in stran pokaže samo izdelke iz nje (slika~\ref{fig:filter}). Gumb »Vse« spet prikaže celotno ponudbo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{ponudba.png}
+  \caption{Stran Ponudba (\texttt{ponudba.html}) s prikazanimi vsemi izdelki.}
+  \label{fig:ponudba}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{ponudba-filter.png}
+  \caption{Stran Ponudba po izbiri kategorije »Sladice«.}
+  \label{fig:filter}
+\end{figure}
+
+\subsection{O nas}
+
+Stran predstavi zgodbo pekarne, ekipo in vrednote podjetja (slika~\ref{fig:onas}). Obiskovalec jo samo prebere.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{o-nas.png}
+  \caption{Stran O nas (\texttt{o-nas.html}).}
+  \label{fig:onas}
+\end{figure}
+
+\subsection{Kontakt}
+
+Obiskovalec na strani najde naslov, telefonsko številko, e-pošto in delovni čas (slika~\ref{fig:kontakt}).
+Sporočilo pošlje tako, da izpolni polja ime, e-pošta in sporočilo ter pritisne gumb »Pošlji«.
+Vsa polja so obvezna, e-poštni naslov brskalnik preveri sam. Obrazec odpre privzeti e-poštni
+program z že pripravljenim sporočilom. Telefonsko številko in e-pošto lahko izbere s klikom.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{kontakt.png}
+  \caption{Stran Kontakt (\texttt{kontakt.html}) z obrazcem, delovnim časom in lokacijo.}
+  \label{fig:kontakt}
+\end{figure}
+
+\subsection{Premikanje po strani}
+
+Na vrhu vsake strani je navigacija s povezavami Domov, Ponudba, O nas in Kontakt.
+Stran, na kateri je obiskovalec, je označena z oranžnim ozadjem. Klik na logotip »Pekarna Trojnit«
+vrne obiskovalca na začetno stran. Stran se prilagodi širini zaslona, zato je uporabna tudi na telefonu.
+
+\end{document}
