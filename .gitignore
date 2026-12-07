@@ -1,0 +1,36 @@
+# --- LaTeX: pomožne datoteke, ki nastanejo pri prevajanju ---
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*-blx.bib
+_minted-*/
+
+# --- Sistemske datoteke ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# --- Nastavitve urejevalnikov ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Ostalo ---
+node_modules/
+_site/
+*.tmp
