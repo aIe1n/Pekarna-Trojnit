@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ponudba Pekarne Trojnit: kruh, pecivo in sladice s sestavinami in alergeni.">
+  <title>Ponudba – Pekarna Trojnit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="glava">
+    <div class="glava-vsebina">
+      <a class="logo" href="index.html">Pekarna <span>Trojnit</span></a>
+      <nav aria-label="Glavna navigacija">
+        <ul class="meni">
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="ponudba.html" class="aktivna" aria-current="page">Ponudba</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Naša ponudba</h1>
+    <p>Vse izdelke pečemo sproti, zato se ponudba čez dan spreminja. Izberite kategorijo in si oglejte sestavine ter alergene.</p>
+
+    <div class="filtri" role="group" aria-label="Kategorije izdelkov">
+      <button type="button" class="filter aktiven" data-kategorija="vse">Vse</button>
+      <button type="button" class="filter" data-kategorija="kruh">Kruh</button>
+      <button type="button" class="filter" data-kategorija="pecivo">Pecivo</button>
+      <button type="button" class="filter" data-kategorija="sladice">Sladice</button>
+    </div>
+
+    <section class="mreza" aria-label="Seznam izdelkov">
+        <article class="kartica izdelek" data-kategorija="kruh">
+          <div class="ikona" aria-hidden="true">🍞</div>
+          <span class="oznaka">Kruh</span>
+          <h3>Kmečki kruh na drožeh</h3>
+          <p>Pšenično-ržen hlebec z debelo skorjo, pečen v kamnitni peči.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, ržena moka, voda, droži, sol<br><strong>Alergeni:</strong> gluten (pšenica, rž)</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="kruh">
+          <div class="ikona" aria-hidden="true">🌾</div>
+          <span class="oznaka">Kruh</span>
+          <h3>Pirin kruh s semeni</h3>
+          <p>Mehek kruh iz pirine moke, posut s sončničnimi in bučnimi semeni.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pirina moka, voda, droži, sončnična in bučna semena, sol<br><strong>Alergeni:</strong> gluten (pira)</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="kruh">
+          <div class="ikona" aria-hidden="true">🥖</div>
+          <span class="oznaka">Kruh</span>
+          <h3>Bela štručka</h3>
+          <p>Lahka bela štručka za zajtrk, najboljša topla.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, voda, kvas, sol<br><strong>Alergeni:</strong> gluten (pšenica)</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="pecivo">
+          <div class="ikona" aria-hidden="true">🥐</div>
+          <span class="oznaka">Pecivo</span>
+          <h3>Maslen rogljiček</h3>
+          <p>Lističnato testo z veliko masla, hrustljavo in mehko.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, maslo, mleko, sladkor, kvas, sol<br><strong>Alergeni:</strong> gluten, mleko</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="pecivo">
+          <div class="ikona" aria-hidden="true">🥨</div>
+          <span class="oznaka">Pecivo</span>
+          <h3>Slana pletenica</h3>
+          <p>Pletenica s semeni sezama in maka ter grobo soljo.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, voda, kvas, sezam, mak, sol<br><strong>Alergeni:</strong> gluten, sezam</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="pecivo">
+          <div class="ikona" aria-hidden="true">🧀</div>
+          <span class="oznaka">Pecivo</span>
+          <h3>Sirova štručka</h3>
+          <p>Mehka štručka, polnjena z gavdo in posuta s sirom.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, gavda, mleko, kvas, sol<br><strong>Alergeni:</strong> gluten, mleko</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="sladice">
+          <div class="ikona" aria-hidden="true">🥧</div>
+          <span class="oznaka">Sladice</span>
+          <h3>Jabolčni zavitek</h3>
+          <p>Raztegnjeno testo z domačimi jabolki, cimetom in rozinami.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, jabolka, rozine, cimet, sladkor, olje<br><strong>Alergeni:</strong> gluten</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="sladice">
+          <div class="ikona" aria-hidden="true">🌰</div>
+          <span class="oznaka">Sladice</span>
+          <h3>Orehova potica</h3>
+          <p>Tradicionalna potica z bogatim orehovim nadevom, narezana na rezine.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, orehi, mleko, maslo, jajca, med, kvas<br><strong>Alergeni:</strong> gluten, mleko, jajca, oreščki</p>
+        </article>
+        <article class="kartica izdelek" data-kategorija="sladice">
+          <div class="ikona" aria-hidden="true">🍩</div>
+          <span class="oznaka">Sladice</span>
+          <h3>Krof z marmelado</h3>
+          <p>Puhasti krof, polnjen z marelično marmelado in potresen s sladkorjem.</p>
+          <p class="alergeni"><strong>Sestavine:</strong> pšenična moka, jajca, mleko, marelična marmelada, sladkor<br><strong>Alergeni:</strong> gluten, jajca, mleko</p>
+        </article>
+    </section>
+
+    <p>Imate posebno željo ali alergijo? <a href="kontakt.html">Pišite nam</a> in skupaj najdemo rešitev.</p>
+  </main>
+
+  <footer class="noga">
+    <div class="noga-vsebina">
+      <section>
+        <h3>Pekarna Trojnit</h3>
+        <p>Pekovska ulica 3<br>1000 Ljubljana</p>
+      </section>
+      <section>
+        <h3>Delovni čas</h3>
+        <p>Pon–pet: 6.00–19.00<br>Sob: 6.30–13.00<br>Ned in prazniki: zaprto</p>
+      </section>
+      <section>
+        <h3>Povezave</h3>
+        <p><a href="ponudba.html">Ponudba</a> · <a href="o-nas.html">O nas</a> · <a href="kontakt.html">Kontakt</a></p>
+        <p><a href="https://www.instagram.com/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/" rel="noopener">Facebook</a></p>
+      </section>
+      <p class="avtorske">© 2026 Pekarna Trojnit – izmišljeno podjetje, šolski projekt pri predmetu KIDS</p>
+    </div>
+  </footer>
+  <script src="js/filter.js"></script>
+</body>
+</html>
