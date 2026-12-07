@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kontakt, delovni čas in lokacija Pekarne Trojnit.">
+  <title>Kontakt – Pekarna Trojnit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="glava">
+    <div class="glava-vsebina">
+      <a class="logo" href="index.html">Pekarna <span>Trojnit</span></a>
+      <nav aria-label="Glavna navigacija">
+        <ul class="meni">
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="ponudba.html">Ponudba</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="kontakt.html" class="aktivna" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Kontakt</h1>
+    <p>Imate vprašanje, pohvalo ali naročilo za posebno priložnost? Pišite nam ali nas pokličite.</p>
+
+    <div class="dva-stolpca">
+      <section aria-labelledby="obrazec-naslov">
+        <h2 id="obrazec-naslov">Pošljite sporočilo</h2>
+        <form action="mailto:info@pekarna-trojnit.si" method="post" enctype="text/plain">
+          <label for="ime">Ime in priimek</label>
+          <input type="text" id="ime" name="ime" required autocomplete="name">
+
+          <label for="email">E-poštni naslov</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+
+          <label for="sporocilo">Sporočilo</label>
+          <textarea id="sporocilo" name="sporocilo" rows="6" required></textarea>
+
+          <button type="submit" class="gumb">Pošlji</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="podatki-naslov">
+        <h2 id="podatki-naslov">Podatki in lokacija</h2>
+        <p>
+          <strong>Naslov:</strong> Pekovska ulica 3, 1000 Ljubljana<br>
+          <strong>Telefon:</strong> <a href="tel:+38612345678">01 234 56 78</a><br>
+          <strong>E-pošta:</strong> <a href="mailto:info@pekarna-trojnit.si">info@pekarna-trojnit.si</a>
+        </p>
+
+        <table class="ure">
+          <thead><tr><th>Dan</th><th>Delovni čas</th></tr></thead>
+          <tbody>
+            <tr><td>Ponedeljek–petek</td><td>6.00–19.00</td></tr>
+            <tr><td>Sobota</td><td>6.30–13.00</td></tr>
+            <tr><td>Nedelja in prazniki</td><td>zaprto</td></tr>
+          </tbody>
+        </table>
+
+        <div class="zemljevid">
+          <strong>Zemljevid lokacije</strong>
+          <span>Pekovska ulica 3, Ljubljana</span>
+          <a href="https://www.openstreetmap.org/search?query=Ljubljana" rel="noopener">Odpri v OpenStreetMap</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="noga">
+    <div class="noga-vsebina">
+      <section>
+        <h3>Pekarna Trojnit</h3>
+        <p>Pekovska ulica 3<br>1000 Ljubljana</p>
+      </section>
+      <section>
+        <h3>Delovni čas</h3>
+        <p>Pon–pet: 6.00–19.00<br>Sob: 6.30–13.00<br>Ned in prazniki: zaprto</p>
+      </section>
+      <section>
+        <h3>Povezave</h3>
+        <p><a href="ponudba.html">Ponudba</a> · <a href="o-nas.html">O nas</a> · <a href="kontakt.html">Kontakt</a></p>
+        <p><a href="https://www.instagram.com/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/" rel="noopener">Facebook</a></p>
+      </section>
+      <p class="avtorske">© 2026 Pekarna Trojnit – izmišljeno podjetje, šolski projekt pri predmetu KIDS</p>
+    </div>
+  </footer>
+</body>
+</html>
